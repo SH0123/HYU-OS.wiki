@@ -4,7 +4,7 @@
 
 ## 목차
 
-### [1. 과제 구현](https://hconnect.hanyang.ac.kr/2023_ele3021_12299/2023_ele3021_2017029416/-/wikis/xv6---MLFQ-Scheduling-Wiki-(1.-과제-구현))
+### [1. 과제 구현](https://github.com/SH0123/HYU-OS/wiki/xv6-MLFQ-Scheduling-Wiki-(1.-과제-구현))
     
     1 - 1. 자료구조
     
@@ -16,7 +16,7 @@
     
     1 - 5. SchedulerLock & SchedulerUnlock
     
-### [2. Result](https://hconnect.hanyang.ac.kr/2023_ele3021_12299/2023_ele3021_2017029416/-/wikis/xv6---MLFQ-Scheduling-Wiki-(2.-결과))
+### [2. Result](https://github.com/SH0123/HYU-OS/wiki/xv6-MLFQ-Scheduling-Wiki-(2.-결과))
     
     2 - 1. MLFQ
     
@@ -24,7 +24,7 @@
     
     2 - 3. SchedulerLock & SchedulerUnlcok
     
-### [3. Trouble Shooting](https://hconnect.hanyang.ac.kr/2023_ele3021_12299/2023_ele3021_2017029416/-/wikis/xv6---MLFQ-Scheduling-Wiki-(3.-Trouble-Shooting))
+### [3. Trouble Shooting](https://github.com/SH0123/HYU-OS/wiki/xv6-MLFQ-Scheduling-Wiki-(3.-Trouble-Shooting))
     
     3 - 1. Runnable process를 L 큐에 넣는 시점
     
@@ -33,7 +33,7 @@
     3 - 3. Queue 순회
     
 
-### [4. 부록](https://hconnect.hanyang.ac.kr/2023_ele3021_12299/2023_ele3021_2017029416/-/wikis/xv6-MLFQ-Scheduling-Wiki-(4.-부록))
+### [4. 부록](https://github.com/SH0123/HYU-OS/wiki/xv6-MLFQ-Scheduling-Wiki-(4.-부록))
 
     1. State transition
 
