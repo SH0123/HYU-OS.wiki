@@ -58,11 +58,11 @@ struct proc {
 
 자료구조를 추가함으로서 process를 할당하기 위해서 UNUSED 상태의 프로세스를 찾을 때 아래의 그림과 같이 unused_queue에서 dequeue를 통해 O(1)만에 프로세스를 가져올 수 있습니다.
 
-![Untitled](uploads/606ff5ff077dc2febc6c7c9a4f3c2a22/Untitled.png)
+![Untitled](https://user-images.githubusercontent.com/26588989/233831196-821052bd-bec4-4b0b-b3bf-6657a68d3888.png)
 
 또한 SLEEPING 상태중에 channel에 맞는 프로세스를 찾기 위해서는 아래의 그림과 같이 sleep_queue를 순회하다가 channel에 맞는 프로세스를 찾으면 되기 때문에 O(k)만에 프로세스를 가져올 수 있습니다. (k: sleeping 상태의 프로세스 수)
 
-![image](uploads/d0de1efd3ab4bf496ad2abb10e0627eb/image.png)
+![Untitled 1](https://user-images.githubusercontent.com/26588989/233831213-4f3b0882-1f05-40e4-aeff-0cc9f1f93d73.png)
 
 **Unused Queue, Sleep Queue 사용에 따른 효율성 증가**
 
@@ -85,7 +85,7 @@ priority boosting시에는 L0 Queue의 끝에 L1 Queue를 연결하고, 뒤이�
 
 head만 존재하는 linked list에서는 O(N)만큼의 시간을 요구하기에 tail을 만들어서 O(1)만큼 시간을 단축했습니다.
 
-![image](uploads/fd607ef43066dcf62dc8e4a8aad413fa/image.png)
+![Untitled 1](https://user-images.githubusercontent.com/26588989/233831226-a601a36c-41af-4fa9-a281-394ad6df7253.png)
 
 **MLFQ 동작 방식**
 
@@ -225,7 +225,7 @@ scheduler(void)
 
 아래의 그림과 같이 L0 큐의 끝에 L1큐를, L1큐의 끝에 L2큐를 연결하고, L0큐로 올라온 모든 프로세스들의 priority, ticks, queuelevel을 초기화해줍니다.
 
-![image](uploads/2aeb60f74acb5a29eec332477a459c73/image.png)
+![Untitled 3](https://user-images.githubusercontent.com/26588989/233831242-8ac50033-0dab-48af-87db-e9b4ca9afd0a.png)
 
 세개의 큐를 연결할시에는 L0, L1, L2 큐가 각각 임의로 비어있는 경우가 있을 수 있기 때문에 이에따른 분기처리를 해줘야하고 merge_queue 함수에서 이를 구현해줬습니다.
 
@@ -360,7 +360,7 @@ void setPrioity_arrangeQueue(int pid, int priority)
 
 만약 단일 linkedlist로 구현이 되어있다면 이 과정이 O(N)만큼 시간이 들기 때문에 O(1)만큼 시간을 줄이기 위해서 위의 **[1 - 1. 자료구조]** 에서 볼 수 있듯이 doubly linked list로 구현했습니다.
 
-![image](uploads/6faec9e39ab5e3f9dc4134f895b837be/image.png)
+![Untitled 4](https://user-images.githubusercontent.com/26588989/233831262-5d0cb6f1-46e9-46c0-81d7-bf97fab9a227.png)
 
 **setPriority 예외처리**
 
@@ -378,7 +378,7 @@ void setPrioity_arrangeQueue(int pid, int priority)
 
 제 코드상에서 scheduler는 L0큐부터 dequeue하기 때문에 SchedulerLock을 잡은 프로세스가 yield에 의해 Queue로 돌아갈 때 아래 그림처럼 무조건 L0큐의 맨앞으로 돌아갈 수 있도록 구현했습니다.
 
-![image](uploads/aa63cd1fb6d7fe277bfa79e56f902dd8/image.png)
+![Untitled 5](https://user-images.githubusercontent.com/26588989/233831272-64df47e7-2fa2-4640-8450-8abf378fb34d.png)
 
 아래의 코드를 살펴보면 lock을 하기 위해서는 mlfq.lockproc = myproc()을 하고, 
 
