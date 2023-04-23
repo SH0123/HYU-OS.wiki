@@ -26,11 +26,11 @@ parent RUNNING -> SLEEPING | O(N) | None |
 
 **state transition with image**
 
-![image](uploads/3477825e6621a0672b4a65a7fec1934f/image.png)
+![Untitled 16](https://user-images.githubusercontent.com/26588989/233831594-87fcbdac-97da-4e17-b2e0-d630883a890e.png)
 
 ## 2. Original Round Robin Scheduling
 
-![image](uploads/5ff3162f4beb6d155f7b0ebb521c3b79/image.png)
+![Untitled 17](https://user-images.githubusercontent.com/26588989/233831599-03f7ed06-3f75-473a-93b6-ac7b490f34ee.png)
 
 기존의 scheduling은 timer interrupt에 따라 1ticks마다 Running 프로세스를 선택하는 Round Robin 방식을 채택하였습니다.
 
