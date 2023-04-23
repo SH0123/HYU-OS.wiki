@@ -10,17 +10,17 @@
 
 Sleep Queue와 MLFQ가 아래처럼 같은 프로세스를 보유하고 있었습니다.
 
-![image](uploads/4c6a3e5c8a5c07ed13aa10a21a9815db/image.png)
+<img width="291" alt="%E1%84%89%E1%85%B3%E1%84%8F%E1%85%B3%E1%84%85%E1%85%B5%E1%86%AB%E1%84%89%E1%85%A3%E1%86%BA_2023-04-11_%E1%84%8B%E1%85%A9%E1%84%92%E1%85%AE_5 38 28" src="https://user-images.githubusercontent.com/26588989/233831370-8a668442-cc62-45f9-bba3-b546ca073162.png">
 
 기존 구현부에서는 아래처럼 sched(void) 함수에서 runnable 상태의 process를 Queue에 삽입해줬습니다.
 
-![image](uploads/48a6bb1149305795ecc9cf6f0cd475c0/image.png)
+<img width="904" alt="Untitled 9" src="https://user-images.githubusercontent.com/26588989/233831380-eac644d4-0fbb-4128-8c4a-1507cbd2e0b7.png">
 
 yield(void) 이후에만 sched(void) 함수를 호출한다고 생각해서 위와같이 구현했으나, sleep 함수 내부에서도 sched(void) 함수를 호출한다는 것을 알 수 있었습니다.
 
 이렇게 sched(void) 함수에서 현재 프로세스를 L0큐에 넣다보니 sleep 함수에서 Sleeping상태에 들어간 process가 L0로도 들어가는 문제가 발생했으며 이로 인해 큐가 엉키게 되었습니다.
 
-![image](uploads/9bcdbd92b8d2a0ec4ab4a79fa3c1ab84/image.png)
+![Untitled 10](https://user-images.githubusercontent.com/26588989/233831394-4c84eb0d-061e-4bac-9989-d93834518e09.png)
 
 이렇게 insert를 해주는 시점을 yield(void) 함수로 변경을 해주어서 올바른 상태의 프로세스를 큐마다 관리할 수 있게 되었습니다.
 
@@ -38,14 +38,14 @@ yield(void)
 }
 ```
 
-![image](uploads/8b216cca64cd3997add21819c5603b59/image.png)
+![Untitled 10](https://user-images.githubusercontent.com/26588989/233831417-8d2397c4-6865-4e99-b694-4a751422cf48.png)
 <올바른 결과>
 
 ### 3 - 2. Sleep queue에 대한 별개의 관리
 
 usertests 유저프로그램을 실행 해보는데 아래의 그림처럼 Sleep Queue에 zombie status의 process가 있는 상황이 발생했습니다.
 
-![image](uploads/db58a7c53732967a551a7072f95010cb/image.png)
+![Untitled 12](https://user-images.githubusercontent.com/26588989/233831426-a6a071be-5df0-4333-bbe6-133ed78991e6.png)
 
 종종 unused 상태가 들어가기도 했는데 이와 관련해서 문제가 예상할 수 있었던 부분은 아래와 같습니다.
 
@@ -99,7 +99,7 @@ allocuvm out of memory 메세지가 나오는 시점에 원인 모를 멈춤 현
 
 발생했던 문제는 아래의 그림과 같이 큐의 count값과 해당 큐에 실제로 존재하는 프로세스의 수가 일치하지 않는 문제였습니다.
 
-![image](uploads/ff37ea330ae2546aa29daa0b97d7efa7/image.png)
+![Untitled 13](https://user-images.githubusercontent.com/26588989/233831440-00d0575b-2bbd-421f-b94a-1c92d18c7e2a.png)
 
 이와 관련하여 문제의 원인이라고 가정할 수 있었던 부분은 아래와 같습니다.
 
@@ -141,11 +141,11 @@ wakeup1(void *chan)
 
 for문을 순회하며 process를 찾은뒤 해당 프로세스를 올바른 큐에 삽입하게된다면, 해당 프로세스의 next 값은 새롭게 삽입된 큐에서 next로 가리키는 값이 될 것 입니다. 우리의 본래 목적대로라면 for문 안에서 p = p→next를 통해 sleep_queue를 순회해야하는데 아래의 그림처럼 갑자기 목적에 맞지 않는 큐를 순회하게 되는 것 입니다.
 
-![image](uploads/589a6393b39eeb13a14400bbf626b905/image.png)
-<sleep_queue에서 p 프로세스를 찾은 시점, p→next 주목><br/>
+![Untitled 14](https://user-images.githubusercontent.com/26588989/233831449-83662c96-84b7-452f-8e8b-89e76c77b04a.png)<br/>
+**<sleep_queue에서 p 프로세스를 찾은 시점, p→next 주목>**<br/><br/>
 
-![image](uploads/0e227b0aea281b0c090f2d4bcf71a06a/image.png)
-<p 프로세스를 L2 Queue의 제 위치에 삽입해준 시점, p→next가 L2 Queue의 프로세스로 변화><br/>
+![Untitled 15](https://user-images.githubusercontent.com/26588989/233831456-0d671692-9a38-478f-980d-8691b0557455.png)<br/>
+**<p 프로세스를 L2 Queue의 제 위치에 삽입해준 시점, p→next가 L2 Queue의 프로세스로 변화>**
 
 이를 해결하기 위해서 아래처럼 기존 sleep_queue에서 p→next에 해당하던 process를 next라는 임시 프로세스에 할당하고 p의 값에 넘겨줬습니다.
 
