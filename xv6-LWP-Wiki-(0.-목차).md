@@ -4,7 +4,7 @@
 
 ## 목차
 
-### [1. LWP 과제 구현]()
+### [1. LWP 과제 구현](https://github.com/SH0123/HYU-OS/wiki/xv6-LWP-Wiki-(1.-LWP-과제-구현))
     
     1 - 1. 자료구조
     
@@ -16,7 +16,7 @@
     
     1 - 5. systemcalls
     
-### [2. LWP Result]()
+### [2. LWP Result](https://github.com/SH0123/HYU-OS/wiki/xv6-LWP-Wiki-(2.-LWP-Result))
     
     2 - 1. thread_create, thread_exit, thread_join
     
@@ -24,14 +24,14 @@
     
     2 - 3. systeamcall (exit & kill)
     
-### [3. Trouble Shooting]()
+### [3. Trouble Shooting](https://github.com/SH0123/HYU-OS/wiki/xv6-LWP-Wiki-(3.-Trouble-Shooting))
     
     3 - 1. thread 생성에 따른 address space sz 값 쓰레드간 동기화
     
     3 - 2. thread의 sleep과 join
     
 
-### [4. 부록]()
+### [4. 부록](https://github.com/SH0123/HYU-OS/wiki/xv6-LWP-Wiki-(4.-부록))
 
     1. Process Address Space
 
