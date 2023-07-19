@@ -26,6 +26,6 @@ xv6에서는 이와 다른 구조로 되어있으며 이로 인하여 우리가 
 
 ## 2. pthread 관련 레퍼런스
 
-thread를 만드는데 있어서 리눅스의 pthread를 많이 참고했습니다.
-[스레드 - 이해와 기본](https://devraphy.tistory.com/425)
+thread를 만드는데 있어서 리눅스의 pthread를 많이 참고했습니다.<br>
+[스레드 - 이해와 기본](https://devraphy.tistory.com/425)<br>
 [스레드 개념과 예제](https://reakwon.tistory.com/56)
