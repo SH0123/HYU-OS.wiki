@@ -55,6 +55,7 @@ int main(int argc, char* argv[])
 
 이와 같은 유저프로그램이 올바르게 동작한다면 thread_join에서 자원이 회수되는 순서는 차례대로 1, 2, 3, 4, 5번일 것입니다. 각각의 tid값이 4번부터 시작했기 때문에 자원이 회수되는 tid 순서는 아래의 그림처럼 4, 5 , 6, 7, 7이 나옵니다.
 
+<img width="777" alt="Untitled 16" src="https://github.com/SH0123/HYU-OS/assets/26588989/f4e5236e-4703-4bb2-8821-6d5c9c42ce30">
 
 
 그렇다면 thread_join(thread3, retval) 이 thread3을 제대로 회수하지 못하고 sleep 상태에 있다면 그 아래의 join구문들은 올바르게 작동하여야합니다. 이 상황이 올바르게 동작하는지 확인해보겠습니다.
@@ -88,6 +89,7 @@ void* loop(void* num)
 }
 ```
 
+<img width="777" alt="Untitled 16" src="https://github.com/SH0123/HYU-OS/assets/26588989/2162e458-7de5-449b-98cf-e2e069eb1778">
 
 
 4, 5번 join 이후에 6번이 sleep 상태에 빠져있기 때문에 더이상 처리하지 못하고 무한 loop에 빠져있는 것을 볼 수 있습니다.
@@ -141,6 +143,7 @@ execute가 시작된 직후 쓰레드는 3, 4, 5, 6, 7, 8번이 존재했습니�
 
 thread를 정리하는 코드를 실행한 이후에 exec을 호출한 5번 쓰레두만 놔두고 나머지 쓰레드들을 모두 정리하였고 올바르게 execute가 실행된 것을 볼 수 있습니다.
 
+<img width="839" alt="Untitled 18" src="https://github.com/SH0123/HYU-OS/assets/26588989/3bf010b3-cb22-46af-aaee-99de14a1f5dd">
 
 
 ### 2 - 3. systemcall (exit & kill)
@@ -268,3 +271,5 @@ int main(int argc, char* argv[])
 하지만 3번 쓰레드 생성과 동시에 start_routine에서 exit()과 kill(3)을 호출했기 때문에 모든 쓰레드들이 종료되어 아무 메세지도 출력하지 못하고, k값을 어느정도까지만 감소시키다가 종료합니다.
 
 아래의 그림과 같이 남아있는 쓰레드들도 없는 결과를 볼 수 있습니다.
+
+<img width="895" alt="Untitled 19" src="https://github.com/SH0123/HYU-OS/assets/26588989/84708daf-6a7f-4528-a266-6627377509c7">
