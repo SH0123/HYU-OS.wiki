@@ -12,6 +12,7 @@ Thread를 구현하기에 앞서 특징에 대해서 알아보면, Thread들은 
 
 위의 정보를 바탕으로 Thread의 생성에 따른 Address Space 구조의 변화를 알아봅시다.
 
+![Untitled 2](https://github.com/SH0123/HYU-OS/assets/26588989/a683b09b-b0ff-4c63-bcce-b3cc963cac34)
 
 
 프로세스와 해당 프로세스에서 생성한 쓰레드들은 같은 위의 그림처럼 메모리 영역을 공유하게 됩니다.
@@ -20,6 +21,7 @@ text, datat, heap영역은 함께 공유하며, 각자만의 user stack과 kerne
 
 xv6의 Address Space 구조 특성상 Thread가 생성되고 heap 영역에 메모리가 할당되는것이 반복된다면 아래와 같이 조금은 어색한 구조를 볼 수 있게 됩니다.
 
+![Untitled 3](https://github.com/SH0123/HYU-OS/assets/26588989/b66b428c-6ccc-42ab-bc29-89cb0bbffd70)
 
 
 구조체 자료구조의 코드를 살펴본뒤에 더 자세한 설명을 하도록 하겠습니다.
@@ -91,6 +93,7 @@ struct {
 
 이 때 공유하는 데이터를 효율적으로 관리하기 위해서 th_share이라는 구조체를 만들었고, 쓰레드들은 이 값을 포인터로 참조하여 공유할 수 있게 됩니다.
 
+![Untitled 4](https://github.com/SH0123/HYU-OS/assets/26588989/b0228ff0-fa22-4420-9a30-0a0f87e7f565)
 
 
 **th_family_hd, th_last, th_next**
@@ -103,6 +106,7 @@ th_family_hd는 thread들을 생성한 process에 연결되어 있고, th_last�
 
 thread는 th_next를 통해서 다음에 생성된 thread를 가리키고있습니다.
 
+![Untitled 5](https://github.com/SH0123/HYU-OS/assets/26588989/0a3ca5d1-2f94-4bfc-a014-7d6c03e990d6)
 
 
 ### 1 - 2. thread_create
@@ -178,6 +182,7 @@ if((nthread = allocproc()) == 0) {
 
 exec 함수, fork 함수, 아래의 그림을 참조하여 위와 같은 코드를 작성했습니다.
 
+<img width="519" alt="Untitled 6" src="https://github.com/SH0123/HYU-OS/assets/26588989/fdf73707-decb-4b20-ae73-db154179970f">
 
 
 ### 1 - 3. thread_exit
@@ -227,6 +232,7 @@ thread_join에서는 thread를 생성한 thread가 sleep 상태로 있다가, th
 
 그리고 thread family로 묶여있던 linked list에서 해당 thread를 제외시킵니다.
 
+![Untitled 7](https://github.com/SH0123/HYU-OS/assets/26588989/8dbbe9b5-babf-4ae9-bf38-0ce71c5fd995)
 
 
 ```c
@@ -361,6 +367,7 @@ sleep 상태에서 깨어난 부모 프로세스들은 ZOMBIE 상태의 자식�
 
 아래의 그림처럼 해보겠습니다.
 
+![Untitled 8](https://github.com/SH0123/HYU-OS/assets/26588989/34a31f9d-3d50-4c34-bb85-22a225ec3454)
 
 
 위의 그림처럼 구현하기 위해서 kill 함수에 아래의 코드를 추가해주겠습니다.
@@ -417,6 +424,7 @@ kill을 호출했을 때도 exit을 호출했을 때와 마찬가지로 같은 p
 
 그렇기 때문에 아래의 그림처럼 linked list로 연결된 thread들을 순회하며 killed 상태를 1로 만들어줍니다.
 
+![Untitled 9](https://github.com/SH0123/HYU-OS/assets/26588989/5f44a5fc-fedd-4dac-b8e3-8b7a45f4c327)
 
 
 이 부분을 구현한 코드를 아래에서 살펴보겠습니다.
@@ -444,6 +452,7 @@ thread에서 exec이 호출되면 해당 쓰레드를 제외한 나머지 쓰레
 
 이 상황에서 thread2, thread3에서 exec을 호출했다고 가정해보겠습니다.
 
+![Untitled 10](https://github.com/SH0123/HYU-OS/assets/26588989/02862add-e618-4e88-b86e-357d1798df0e)
 
 
 exec을 호출하고 새로운 프로그램을 실행할 수 있는 thread는 단 하나여야하기 때문에 
@@ -452,10 +461,12 @@ thread2, thread3에서 동시에 exec을 호출하지 못하도록 해야합니�
 
 thread2만 놔두고 나머지 thread들을 모두 아래처럼 zombie 상태로 만들어 정리해줍시다.
 
+![Untitled 11](https://github.com/SH0123/HYU-OS/assets/26588989/c98fe1ba-2c01-4def-9e51-750003d91ed1)
 
 
 그리고 exec을 호출했던 thread2를 main thread로 만들고, thread family에서 유일한 thread로 만들어줍니다.
 
+![Untitled 12](https://github.com/SH0123/HYU-OS/assets/26588989/0aa4bb15-b60d-446b-a6e6-f05b767375e4)
 
 
 이의 과정을 아래에 코드로 작성해봤습니다.
